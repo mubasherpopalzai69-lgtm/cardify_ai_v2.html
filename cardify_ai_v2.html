@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cardify AI — Business card studio</title>
+<style>
+:root{--bg:#0b1020;--panel:#121a2e;--panel2:#18233c;--line:#293653;--muted:#91a0bd;--text:#f4f7ff;--accent:#8b7cff;--accent2:#4dd7c8}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#26346a 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:11px 15px;font-weight:700}
+.top{height:70px;border-bottom:1px solid #ffffff14;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,4vw,54px);position:sticky;top:0;background:#0b1020eF;backdrop-filter:blur(14px);z-index:5}
+.brand{display:flex;gap:10px;align-items:center;font-weight:850;font-size:19px;letter-spacing:-.5px}.logo{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;color:#101629;font-weight:900}
+.top small{color:var(--muted)}.pill{border:1px solid #ffffff20;padding:7px 11px;border-radius:99px;color:#c8d2e8;font-size:12px}
+main{max-width:1240px;margin:0 auto;padding:34px 22px 60px}.hero{display:flex;justify-content:space-between;gap:20px;align-items:end;margin-bottom:26px}.eyebrow{color:var(--accent2);font-size:12px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase}.hero h1{font-size:clamp(28px,4vw,42px);line-height:1.05;letter-spacing:-1.5px;margin:8px 0}.hero p{margin:0;color:var(--muted);max-width:650px}
+.workspace{display:grid;grid-template-columns:minmax(290px,370px) minmax(0,1fr);gap:20px;align-items:start}.panel{background:linear-gradient(180deg,#151f35,#10182a);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 18px 50px #0002}.panel h2{font-size:16px;margin:0 0 5px}.sub{color:var(--muted);font-size:13px;margin:0 0 18px}.field{margin:14px 0}.field label{display:block;color:#c5cfe2;font-size:12px;font-weight:700;margin-bottom:7px}.field input,.field textarea,.field select{width:100%;border:1px solid var(--line);background:#0c1426;color:var(--text);border-radius:10px;padding:11px 12px;outline:none}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--accent)}textarea{min-height:95px;resize:vertical}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.primary{background:linear-gradient(100deg,#8b7cff,#6a9cff);color:white;box-shadow:0 8px 24px #756bff35}.secondary{background:#25314c;color:#e9efff;border:1px solid #ffffff14}.full{width:100%}.btnrow{display:flex;gap:9px;flex-wrap:wrap}.hint{font-size:11px;color:#8190ad;line-height:1.5;margin-top:12px}.divider{height:1px;background:var(--line);margin:19px 0}.stage{min-height:590px}.stagehead{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;gap:12px}.tabs{display:flex;gap:6px;background:#0c1426;padding:4px;border-radius:11px}.tabs button{background:transparent;color:#aab6d0;padding:8px 12px;font-size:12px}.tabs button.active{background:#2a3655;color:white}.canvas{min-height:370px;display:grid;place-items:center;border:1px dashed #344464;border-radius:16px;background:radial-gradient(circle at 50% 40%,#1d2b4b,#0d1527 70%);padding:24px;overflow:hidden}
+.card{width:min(100%,540px);aspect-ratio:1.75;border-radius:19px;position:relative;overflow:hidden;padding:7%;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 25px 55px #0008;transition:.25s;background:#16253c;color:#fff}
+.card:before{content:"";position:absolute;width:260px;height:260px;border:1px solid #ffffff24;border-radius:50%;right:-80px;top:-110px;box-shadow:0 0 0 25px #ffffff08,0 0 0 50px #ffffff05}.card>*{position:relative;z-index:1}.cardtop{display:flex;justify-content:space-between;align-items:center}.monogram{width:42px;height:42px;border:1px solid #ffffff70;border-radius:13px;display:grid;place-items:center;font-weight:900;font-size:18px}.cardname{font-size:clamp(22px,4vw,34px);font-weight:850;letter-spacing:-1px;line-height:1.05}.cardrole{font-size:clamp(10px,1.4vw,14px);opacity:.8;margin-top:7px;letter-spacing:1.3px;text-transform:uppercase}.cardbottom{display:flex;justify-content:space-between;gap:10px;align-items:end;font-size:clamp(9px,1.2vw,12px);opacity:.92}.contact{display:grid;gap:4px}.website{font-weight:700;text-align:right}.card.back{background:#f2f0e9;color:#152038}.back .monogram{border-color:#15203870}.back:before{border-color:#15203820;box-shadow:0 0 0 25px #15203808,0 0 0 50px #15203805}
+.status{font-size:12px;color:var(--muted);margin-top:13px;min-height:18px}.status.good{color:var(--accent2)}.below{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:15px;color:var(--muted);font-size:12px}
+@media(max-width:850px){.workspace{grid-template-columns:1fr}.stage{min-height:0}.hero{align-items:start;flex-direction:column}.canvas{min-height:280px}.panel{padding:17px}}
+@media(max-width:430px){main{padding:24px 13px 40px}.top{padding:0 14px}.top small{display:none}.row{grid-template-columns:1fr}.canvas{padding:12px}.card{border-radius:13px}.monogram{width:30px;height:30px;border-radius:9px;font-size:14px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="brand"><div class="logo">C</div>Cardify <span style="color:#9e91ff">AI</span></div><div class="pill">BUSINESS CARD STUDIO · V1</div></header>
+<main>
+<section class="hero"><div><div class="eyebrow">Your brand, on one card</div><h1>Make a first impression.</h1><p>Describe the look you want, generate a starting design, then personalize every detail in the editor.</p></div><div class="pill">● Editable preview</div></section>
+<div class="workspace">
+<aside class="panel">
+<h2>Build your card</h2><p class="sub">Start with a prompt or edit the details directly.</p>
+<div class="field"><label for="prompt">DESIGN PROMPT</label><textarea id="prompt" placeholder="e.g. A premium black and gold card for a modern photography studio">A modern, premium business card with a dark navy background and a clean technology feel.</textarea></div>
+<button class="primary full" id="generate">✦ Generate design</button>
+<div class="status" id="status">Ready when you are. Generate creates a design direction from your prompt.</div>
+<div class="divider"></div>
+<h2>Personal details</h2>
+<div class="field"><label for="name">NAME</label><input id="name" value="Alex Morgan"></div>
+<div class="field"><label for="role">TITLE / BUSINESS</label><input id="role" value="Creative Director"></div>
+<div class="row"><div class="field"><label for="email">EMAIL</label><input id="email" value="hello@example.com"></div><div class="field"><label for="phone">PHONE</label><input id="phone" value="(555) 123-4567"></div></div>
+<div class="row"><div class="field"><label for="site">WEBSITE</label><input id="site" value="yourbrand.com"></div><div class="field"><label for="initials">LOGO / INITIALS</label><input id="initials" value="AM" maxlength="3"></div></div>
+<div class="divider"></div><h2>Customize</h2>
+<div class="row"><div class="field"><label for="theme">COLOR STYLE</label><select id="theme"><option value="navy">Midnight navy</option><option value="black">Black & gold</option><option value="cream">Warm minimal</option><option value="purple">Electric violet</option><option value="forest">Forest green</option><option value="blue">Ocean blue</option></select></div><div class="field"><label for="font">FONT MOOD</label><select id="font"><option value="modern">Modern</option><option value="classic">Classic</option><option value="bold">Bold</option></select></div></div>
+<div class="btnrow"><button class="secondary" id="reset">Reset sample</button><button class="secondary" id="flip">Preview back</button></div>
+<p class="hint">Demo note: this version includes a working local design generator and editor. It does not yet call an external AI model. Real prompt-to-image AI requires a secure backend connection.</p>
+</aside>
+<section class="panel stage">
+<div class="stagehead"><div><h2>Live preview</h2><p class="sub" style="margin:4px 0 0">Changes appear on your card instantly.</p></div><div class="tabs"><button id="frontTab" class="active">Front</button><button id="backTab">Back</button></div></div>
+<div class="canvas"><div class="card" id="businessCard">
+<div class="cardtop"><div class="monogram" id="cardInitials">AM</div><div style="font-size:10px;letter-spacing:2px;font-weight:800;opacity:.8">YOUR BRAND</div></div>
+<div><div class="cardname" id="cardName">Alex Morgan</div><div class="cardrole" id="cardRole">Creative Director</div></div>
+<div class="cardbottom"><div class="contact"><span id="cardEmail">hello@example.com</span><span id="cardPhone">(555) 123-4567</span></div><div class="website" id="cardSite">yourbrand.com</div></div>
+</div></div>
+<div class="below"><span id="previewLabel">Front side · Landscape</span><span>Standard business card proportions</span></div>
+<div class="divider"></div>
+<div class="btnrow"><button class="primary" id="downloadPng">Download PNG</button><button class="secondary" id="print">Print / Save PDF</button></div>
+<p class="hint">Tip: on a phone, use “Print / Save PDF” and choose Save as PDF in the print options.</p>
+</section>
+</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const fields=['name','role','email','phone','site','initials'];
+let side='front';
+const themes={
+ navy:{bg:'#162943',fg:'#ffffff',accent:'#55d9cb',label:'Midnight navy'},
+ black:{bg:'#171717',fg:'#f7f0df',accent:'#d8b56d',label:'Black & gold'},
+ cream:{bg:'#eee9dc',fg:'#202b36',accent:'#b47c54',label:'Warm minimal'},
+ purple:{bg:'#291b4d',fg:'#ffffff',accent:'#c2a4ff',label:'Electric violet'},
+ forest:{bg:'#183a31',fg:'#f4f1e8',accent:'#c4d59a',label:'Forest green'},
+ blue:{bg:'#123e66',fg:'#ffffff',accent:'#71d4f0',label:'Ocean blue'}
+};
+function update(){
+ $('cardName').textContent=$('name').value||'Your Name';
+ $('cardRole').textContent=$('role').value||'Your Title';
+ $('cardEmail').textContent=$('email').value||'email@example.com';
+ $('cardPhone').textContent=$('phone').value||'Phone number';
+ $('cardSite').textContent=$('site').value||'website.com';
+ $('cardInitials').textContent=$('initials').value||'LOGO';
+ const t=themes[$('theme').value]; const c=$('businessCard');
+ c.style.background=t.bg;c.style.color=t.fg;
+ c.querySelector('.monogram').style.borderColor=t.accent;
+ c.querySelector('.cardrole').style.color=t.accent;
+ c.style.fontFamily=$('font').value==='classic'?'Georgia,serif':$('font').value==='bold'?'Arial Black,Arial,sans-serif':'Inter,Arial,sans-serif';
+}
+fields.concat(['theme','font']).forEach(id=>$(id).addEventListener('input',update));
+fields.concat(['theme','font']).forEach(id=>$(id).addEventListener('change',update));
+function showSide(which){side=which;$('businessCard').classList.toggle('back',which==='back');$('frontTab').classList.toggle('active',which==='front');$('backTab').classList.toggle('active',which==='back');$('previewLabel').textContent=(which==='front'?'Front':'Back')+' side · Landscape';}
+$('frontTab').onclick=()=>showSide('front');$('backTab').onclick=()=>showSide('back');$('flip').onclick=()=>showSide(side==='front'?'back':'front');
+$('generate').onclick=()=>{
+ const p=$('prompt').value.toLowerCase();let theme='navy',font='modern',msg='Generated a clean navy technology direction.';
+ if(/gold|luxury|premium|elegant/.test(p)){theme='black';font='classic';msg='Generated a premium black-and-gold direction.'}
+ else if(/minimal|cream|beige|simple|natural/.test(p)){theme='cream';font='classic';msg='Generated a warm minimal direction.'}
+ else if(/purple|creative|neon|vibrant/.test(p)){theme='purple';font='bold';msg='Generated a bold violet direction.'}
+ else if(/green|eco|nature|organic/.test(p)){theme='forest';font='modern';msg='Generated a natural forest-green direction.'}
+ else if(/blue|ocean|trust|corporate|technology|tech/.test(p)){theme='blue';font='modern';msg='Generated a crisp blue direction.'}
+ $('theme').value=theme;$('font').value=font;update();$('status').textContent=msg+' You can now edit every field.';$('status').className='status good';showSide('front');
+};
+$('reset').onclick=()=>{ $('prompt').value='A modern, premium business card with a dark navy background and a clean technology feel.'; $('name').value='Alex Morgan';$('role').value='Creative Director';$('email').value='hello@example.com';$('phone').value='(555) 123-4567';$('site').value='yourbrand.com';$('initials').value='AM';$('theme').value='navy';$('font').value='modern';update();showSide('front');$('status').textContent='Sample restored.';$('status').className='status';};
+$('downloadPng').onclick=()=>{
+ const c=$('businessCard'),r=c.getBoundingClientRect(),scale=2,canvas=document.createElement('canvas');canvas.width=1050;canvas.height=600;const x=canvas.getContext('2d');
+ const bg=getComputedStyle(c).backgroundColor,fg=getComputedStyle(c).color;x.fillStyle=bg;x.fillRect(0,0,1050,600);
+ // subtle decorative rings
+ x.strokeStyle=side==='back'?'#15203822':'#ffffff24';x.lineWidth=2;
+ [130,180,230].forEach(rad=>{x.beginPath();x.arc(1010,30,rad,0,Math.PI*2);x.stroke()});
+ x.fillStyle=fg;x.font='bold 34px Arial';x.fillText($('initials').value||'LOGO',80,120);
+ x.strokeStyle=themes[$('theme').value].accent;x.lineWidth=2;x.strokeRect(78,78,74,62);
+ x.fillStyle=fg;x.font='bold 62px Arial';x.fillText($('name').value||'Your Name',80,350);
+ x.fillStyle=themes[$('theme').value].accent;x.font='22px Arial';x.fillText(($('role').value||'Your Title').toUpperCase(),82,397);
+ x.fillStyle=fg;x.font='20px Arial';x.fillText($('email').value||'email@example.com',80,500);x.fillText($('phone').value||'Phone number',80,535);
+ x.textAlign='right';x.font='bold 22px Arial';x.fillText($('site').value||'website.com',970,535);
+ const a=document.createElement('a');a.download='cardify-business-card.png';a.href=canvas.toDataURL('image/png');a.click();
+};
+$('print').onclick=()=>window.print();
+update();
+</script>
+</body>
+</html>
